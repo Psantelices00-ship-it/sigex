@@ -78,10 +78,115 @@ function ventanaHasta(fechaCorte, anios) {
 function clasificarCalidad(raw) {
   const u = String(raw || '').toUpperCase()
   if (/EXTENSION|EXTENSI[OÓ]N/.test(u)) return 'extension'
+  // REEMPLAZANTE DOC. / REEMPLAZO / etc.
   if (/REEMPLAZ/.test(u)) return 'reemplazo'
   if (/TITULAR/.test(u)) return 'titular'
   if (/CONTRATA|PLAZO\s*FIJO/.test(u)) return 'contrata'
   return 'otro'
+}
+
+/** N° de acto ilegible / OCR basura (p. ej. "N.° 2" masivo). Ausente ≠ ilegible. */
+function decretoIlegible(n) {
+  if (n == null || String(n).trim() === '') return false
+  const s = String(n).trim().replace(/^N\.?\s*°?\s*/i, '')
+  // Un solo dígito / "2" recurrente del OCR no es un número de decreto usable
+  if (/^\d{1,2}$/.test(s) && Number(s) <= 9) return true
+  return false
+}
+
+/**
+ * Meses completos de fecha a fecha (CGR): p.ej. 14-04-2022 → 28-02-2023 = 10m + 15d.
+ * No convierte días sueltos en mes.
+ */
+function mesesCompletosYDias(inicioIso, finIso) {
+  const a = toDate(inicioIso)
+  const b = toDate(finIso)
+  if (!a || !b || b < a) return { meses: 0, dias: 0 }
+  let meses = 0
+  const cursor = new Date(a)
+  for (let guard = 0; guard < 600; guard++) {
+    const next = new Date(cursor)
+    next.setMonth(next.getMonth() + 1)
+    const finMes = new Date(next)
+    finMes.setDate(finMes.getDate() - 1)
+    if (finMes.getTime() <= b.getTime()) {
+      meses += 1
+      cursor.setTime(next.getTime())
+      continue
+    }
+    const dias = Math.round((b.getTime() - cursor.getTime()) / 86400000) + 1
+    return { meses, dias: Math.max(0, dias) }
+  }
+  return { meses, dias: 0 }
+}
+
+/**
+ * Hueco solo por inicio tardío de marzo anterior al corte de los 2 últimos años.
+ * CGR/OF196034: pierde vía continua, pero no parte el cómputo de meses discontinuos.
+ */
+function esHuecoInicioTardioMarzoPre2Anios(prevTermino, nextInicio, corte2AniosIso) {
+  const prev = parseIso(prevTermino)
+  const next = parseIso(nextInicio)
+  const corte = parseIso(corte2AniosIso) || '2023-08-01'
+  if (!prev || !next || next >= corte) return false
+  const y = Number(next.slice(0, 4))
+  if (next.slice(5, 7) !== '03') return false
+  // Término previo en feb (o 28/29) del mismo año calendario del marzo
+  if (prev < `${y}-02-01` || prev > `${y}-02-29`) return false
+  const habil = primerDiaHabilMarzo(y)
+  // Solo si el reinicio es posterior al 1.er hábil (si es hábil o antes, ya se habría fusionado)
+  return next > habil
+}
+
+/**
+ * Suma meses completos en [desdeIso, hastaIso] sobre cobertura día a día fusionada.
+ * Si los 48 meses solo se alcanzarían juntando días sueltos → flag `soloConDiasSueltos`.
+ * Inicios tardíos de marzo anteriores al inicio de los 2 últimos años se refunden
+ * para el cómputo de meses (no así para la vía continua ni para los 24 meses).
+ */
+function mesesCompletosEnVentana(periodos, desdeIso, hastaIso, opts = {}) {
+  const cont = continuidadPorDias(periodos, desdeIso, hastaIso, {
+    ...opts,
+    // Para cómputo de meses se usa cobertura explícita; abiertos no inventan cadena
+    incluirAbiertos: false,
+  })
+  const corte2Anios = opts.corte2AniosIso || null
+  // Refundir segmentos separados solo por inicio tardío de marzo pre-2 años
+  const rawSegs = cont.segmentos || []
+  const segs = []
+  for (const s of rawSegs) {
+    if (!segs.length) {
+      segs.push({ ...s })
+      continue
+    }
+    const last = segs[segs.length - 1]
+    if (esHuecoInicioTardioMarzoPre2Anios(last.termino, s.inicio, corte2Anios)) {
+      if (s.termino > last.termino) last.termino = s.termino
+      continue
+    }
+    segs.push({ ...s })
+  }
+  let meses = 0
+  let diasSueltos = 0
+  for (const s of segs) {
+    const ini = s.inicio < desdeIso ? desdeIso : s.inicio
+    const fin = s.termino > hastaIso ? hastaIso : s.termino
+    if (!ini || !fin || fin < ini) continue
+    const { meses: m, dias: d } = mesesCompletosYDias(ini, fin)
+    meses += m
+    diasSueltos += d
+  }
+  const umbral = opts.mesesMin != null ? Number(opts.mesesMin) : 48
+  const soloConDiasSueltos =
+    meses < umbral && meses + Math.floor(diasSueltos / 30) >= umbral
+  return {
+    meses,
+    diasSueltos,
+    soloConDiasSueltos,
+    ok: meses >= umbral,
+    segmentos: segs,
+    huecos: cont.huecos || [],
+  }
 }
 
 function esDirectivoCargo(cargo, cargosDirectivos = []) {
@@ -282,22 +387,41 @@ function metricasContinuidad(mesesMap, desdeYm, hastaYm, opts = {}) {
 }
 
 function normalizarEstab(s) {
-  return String(s || '')
+  const u = String(s || '')
     .toUpperCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
     .replace(/\s+/g, ' ')
     .replace(/[^A-Z0-9\- ]/g, '')
     .trim()
-    .slice(0, 40)
+  // Clave estable por RBD / código de establecimiento (evita VIETA vs VISTA, etc.)
+  const code =
+    u.match(/\b([A-Z]?\-?\d{3,5})\b/) ||
+    u.match(/\b(LICEO\s*C\-?\d+)\b/) ||
+    u.match(/\b(E\-?\d{3,5})\b/) ||
+    u.match(/\b(F\-?\d{3,5})\b/)
+  if (code) return code[1].replace(/\s+/g, '').replace(/([A-Z])(\d)/, '$1-$2').slice(0, 40)
+  return u.slice(0, 40)
 }
 
 function claveActo(p, ini, fin, h, cal) {
-  // Mismo N° de decreto + establecimiento = mismo acto (max horas)
-  if (p.n_decreto) {
-    return `dec:${String(p.n_decreto)}|${normalizarEstab(p.establecimiento)}|${cal}`
-  }
-  if (p.doc_id) return `doc:${p.doc_id}`
-  // Sin N°: un acto por inicio + establecimiento (max horas; evita 36h+50h OCR)
-  return `act:${ini}|${normalizarEstab(p.establecimiento)}|${cal}`
+  // Un solo acto a contrata/reemplazo por establecimiento al corte.
+  // Duplicados (distinto doc_id), modificaciones de horas y actos antiguos
+  // con término erróneo que “siguen vigentes” no se suman: gana el score.
+  return `act:${normalizarEstab(p.establecimiento)}|${cal}`
+}
+
+function scoreActoHoras(p, h) {
+  // Preferir el acto más reciente en el mismo establecimiento (modificatorio /
+  // renovación), luego N° legible, luego más horas (modificación misma fecha).
+  let s = 0
+  const ini = parseIso(p.inicio)
+  if (ini) s += Number(ini.replace(/-/g, '')) * 100
+  const fd = parseIso(p.fecha_decreto)
+  if (fd) s += Number(fd.replace(/-/g, '')) / 1e4
+  if (p.n_decreto && !decretoIlegible(p.n_decreto)) s += 50
+  s += (Number(h) || 0) / 100
+  return s
 }
 
 /**
@@ -313,23 +437,31 @@ function horasVigentesEnCorte(periodos, fechaCorte, filtroCalidadFn, opts = {}) 
     return { horas: 0, horasReemplazo: 0, establecimientos: [], actos: [], actosReemplazo: [] }
   }
   const raw = periodos || []
-  // excel_marzo_2026 solo aporta vigencia de fechas, no horas al corte 2025.
-  const sinExcelMarzo = raw.filter((p) => String(p.fuente || '') !== 'excel_marzo_2026')
-  const tieneSigexHoras = sinExcelMarzo.some((p) => {
-    if (String(p.fuente || '').startsWith('excel')) return false
+  // excel_marzo_2026: solo vigencia, nunca horas al corte 2025.
+  const sinMarzo = raw.filter((p) => String(p.fuente || '') !== 'excel_marzo_2026')
+  const esExcelOMaestro = (p) => {
+    const f = String(p.fuente || '')
+    return f.startsWith('excel') || f === 'maestro'
+  }
+  const sigexConHorasAlCorte = sinMarzo.some((p) => {
+    if (esExcelOMaestro(p)) return false
     const ini = parseIso(p.inicio)
-    const fin = terminoEfectivo(p, sinExcelMarzo, corte)
+    const fin = terminoEfectivo(p, sinMarzo, corte)
     if (!ini || !fin || ini > corte || fin < corte) return false
     return Number(p.horas) > 0
   })
-  const lista = tieneSigexHoras
-    ? sinExcelMarzo.filter((p) => !String(p.fuente || '').startsWith('excel'))
-    : sinExcelMarzo
+  // Si hay horas SIGEX al corte, no sumar excel/maestro (evita 44+44).
+  // Excel vigentes sí aporta cuando no hay extracción de horas en SIGEX.
+  const lista = sigexConHorasAlCorte ? sinMarzo.filter((p) => !esExcelOMaestro(p)) : sinMarzo
 
   const porClave = new Map()
   for (const p of lista) {
     const ini = parseIso(p.inicio)
-    const fin = terminoEfectivo(p, lista, corte)
+    // Horas al corte: no presumir vigencia de actos sin término (CGR).
+    // excel_vigentes_marzo trae el tramo julio con término de planilla.
+    const terminoExplicito = parseIso(p.termino)
+    if (!terminoExplicito && String(p.fuente || '') !== 'excel_vigentes_marzo') continue
+    const fin = terminoExplicito || terminoEfectivo(p, lista, corte)
     if (!ini || !fin) continue
     if (ini > corte || fin < corte) continue
     const cal = clasificarCalidad(p.calidad)
@@ -338,27 +470,28 @@ function horasVigentesEnCorte(periodos, fechaCorte, filtroCalidadFn, opts = {}) 
     if (h == null || h <= 0) continue
     const key = claveActo(p, ini, fin, h, cal)
     const prev = porClave.get(key)
-    if (!prev || h > prev.horas || (h === prev.horas && ini > prev.inicio)) {
-      porClave.set(key, {
-        horas: h,
-        establecimiento: p.establecimiento || null,
-        inicio: ini,
-        termino: fin,
-        fuente: p.fuente || null,
-        calidad: cal,
-        n_decreto: p.n_decreto || null,
-        fecha_decreto: parseIso(p.fecha_decreto) || null,
-        doc_id: p.doc_id || null,
-        etiqueta: [
-          p.n_decreto ? `N° ${p.n_decreto}` : null,
-          parseIso(p.fecha_decreto) || ini,
-          p.establecimiento || null,
-          `${h}h`,
-        ]
-          .filter(Boolean)
-          .join(' · '),
-      })
+    const cand = {
+      horas: h,
+      establecimiento: p.establecimiento || null,
+      inicio: ini,
+      termino: fin,
+      fuente: p.fuente || null,
+      calidad: cal,
+      n_decreto: p.n_decreto || null,
+      n_decreto_ilegible: decretoIlegible(p.n_decreto),
+      fecha_decreto: parseIso(p.fecha_decreto) || null,
+      doc_id: p.doc_id || null,
+      score: scoreActoHoras(p, h),
+      etiqueta: [
+        p.n_decreto && !decretoIlegible(p.n_decreto) ? `N° ${p.n_decreto}` : null,
+        parseIso(p.fecha_decreto) || ini,
+        p.establecimiento || null,
+        `${h}h`,
+      ]
+        .filter(Boolean)
+        .join(' · '),
     }
+    if (!prev || cand.score > prev.score) porClave.set(key, cand)
   }
 
   const actosRaw = []
@@ -697,13 +830,15 @@ function cubreFecha(periodos, fechaIso, opts = {}) {
   const f = parseIso(fechaIso)
   if (!f) return false
   const lista = periodos || []
+  const soloExplicito = opts.soloTerminoExplicito !== false // default: explícito (vigencia CGR)
   for (const p of lista) {
     if (p.mismoSostenedor === false && !opts.incluirPeriodosSostenedorAnterior) continue
     const cal = clasificarCalidad(p.calidad)
     if (cal === 'titular' && opts.soloContrata) continue
     const ini = parseIso(p.inicio)
-    // Para vigencia puntual: término explícito, o efectivo con tope año escolar
-    const fin = parseIso(p.termino) || terminoEfectivo(p, lista, f)
+    const finEx = parseIso(p.termino)
+    if (soloExplicito && !finEx) continue
+    const fin = finEx || terminoEfectivo(p, lista, f)
     if (!ini || !fin) continue
     if (ini <= f && fin >= f) return true
   }
@@ -715,13 +850,16 @@ function actosQueCubren(periodos, fechaIso, opts = {}) {
   const f = parseIso(fechaIso)
   if (!f) return []
   const lista = periodos || []
+  const soloExplicito = opts.soloTerminoExplicito !== false
   const out = []
   for (const p of lista) {
     if (p.mismoSostenedor === false && !opts.incluirPeriodosSostenedorAnterior) continue
     const cal = clasificarCalidad(p.calidad)
     if (cal === 'titular' && opts.soloContrata) continue
     const ini = parseIso(p.inicio)
-    const fin = parseIso(p.termino) || terminoEfectivo(p, lista, f)
+    const finEx = parseIso(p.termino)
+    if (soloExplicito && !finEx) continue
+    const fin = finEx || terminoEfectivo(p, lista, f)
     if (!ini || !fin) continue
     if (ini <= f && fin >= f) {
       out.push({
@@ -733,7 +871,7 @@ function actosQueCubren(periodos, fechaIso, opts = {}) {
         establecimiento: p.establecimiento || null,
         fuente: p.fuente || null,
         calidad: cal,
-        termino_explicito: !!parseIso(p.termino),
+        termino_explicito: !!finEx,
       })
     }
   }
@@ -747,6 +885,7 @@ module.exports = {
   shiftYm,
   ventanaHasta,
   clasificarCalidad,
+  decretoIlegible,
   esDirectivoCargo,
   expandirMeses,
   metricasContinuidad,
@@ -762,4 +901,7 @@ module.exports = {
   finAnoEscolar,
   cumpleReceso41Bis,
   iniciosTardiosMarzo,
+  mesesCompletosYDias,
+  mesesCompletosEnVentana,
+  normalizarEstab,
 }

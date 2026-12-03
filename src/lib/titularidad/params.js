@@ -15,7 +15,7 @@ const CARGOS_DIRECTIVOS_DEFAULT = [
 
 const PARAMS_21803 = {
   ley: '21803',
-  version: '2026-11-24',
+  version: '2026-12-03b',
   modos: {
     transitorio: {
       id: 'transitorio',

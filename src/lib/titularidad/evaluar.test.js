@@ -29,11 +29,12 @@ describe('helpers CGR', () => {
     assert.equal(primerDiaHabilMarzo(2026), '2026-03-02')
   })
 
-  it('horas al corte suman actos distintos y no duplican el mismo', () => {
+  it('horas al corte suman actos distintos y no duplican el mismo / modificación', () => {
     const r = horasVigentesEnCorte(
       [
         { inicio: '2024-03-01', termino: '2026-02-28', calidad: 'CONTRATA', horas: 20, establecimiento: 'F-509', n_decreto: '100' },
         { inicio: '2024-03-01', termino: '2026-02-28', calidad: 'CONTRATA', horas: 20, establecimiento: 'F-509', n_decreto: '100' }, // dup
+        { inicio: '2024-03-01', termino: '2026-02-28', calidad: 'CONTRATA', horas: 30, establecimiento: 'F-509', n_decreto: '101' }, // modificación
         { inicio: '2025-03-01', termino: '2026-02-28', calidad: 'CONTRATA', horas: 24, establecimiento: 'F-487', n_decreto: '200' },
         { inicio: '2025-03-01', termino: '2026-02-28', calidad: 'REEMPLAZANTE DOC.', horas: 10, establecimiento: 'F-509', n_decreto: '300' },
       ],
@@ -41,7 +42,7 @@ describe('helpers CGR', () => {
       (cal) => ['contrata', 'extension', 'otro', 'reemplazo'].includes(cal),
       { topeHoras: null }
     )
-    assert.equal(r.horas, 44) // 20+24; reemplazo aparte
+    assert.equal(r.horas, 54) // 30 (mod) + 24; no 20+30
     assert.equal(r.horasReemplazo, 10)
     assert.equal(r.actos.length, 2)
   })
@@ -163,9 +164,14 @@ describe('Ley 21.803 transitorio', () => {
       periodos: [
         { inicio: '2023-10-01', termino: '2023-12-31', calidad: 'CONTRATA', horas: 30 },
         { inicio: '2024-03-01', termino: '2025-02-28', calidad: 'CONTRATA', horas: 30 },
-        { inicio: '2025-03-01', termino: '2026-12-31', calidad: 'CONTRATA', horas: 30 },
+        { inicio: '2025-03-01', termino: '2026-02-28', calidad: 'CONTRATA', horas: 30 },
+        { inicio: '2026-03-02', termino: '2027-02-28', calidad: 'CONTRATA', horas: 30 },
       ],
-      liquidacionesYm: rangoLiq('2023-10', '2026-03'),
+      // Sin liquidaciones en ene-feb 2024 (no hay acto): el hueco es real → NO CUMPLE
+      liquidacionesYm: [
+        ...rangoLiq('2023-10', '2023-12'),
+        ...rangoLiq('2024-03', '2026-03'),
+      ],
       cargo: 'DOCENTE',
     }
     const r = evaluar21803(data, 'transitorio', '2025-07-31')
@@ -177,11 +183,12 @@ describe('Ley 21.803 transitorio', () => {
     const data = {
       nombre: 'Cartes tipo',
       periodos: [
-        { inicio: '2021-03-01', termino: '2021-12-31', calidad: 'CONTRATA', horas: 30 },
-        { inicio: '2022-03-01', termino: '2022-12-31', calidad: 'CONTRATA', horas: 30 },
-        { inicio: '2023-03-01', termino: '2023-12-31', calidad: 'CONTRATA', horas: 30 },
-        { inicio: '2024-03-05', termino: '2024-12-31', calidad: 'CONTRATA', horas: 30 },
-        { inicio: '2025-03-01', termino: '2026-12-31', calidad: 'CONTRATA', horas: 30 },
+        { inicio: '2021-03-01', termino: '2022-02-28', calidad: 'CONTRATA', horas: 30 },
+        { inicio: '2022-03-01', termino: '2023-02-28', calidad: 'CONTRATA', horas: 30 },
+        { inicio: '2023-03-01', termino: '2024-02-29', calidad: 'CONTRATA', horas: 30 },
+        { inicio: '2024-03-05', termino: '2025-02-28', calidad: 'CONTRATA', horas: 30 },
+        { inicio: '2025-03-01', termino: '2026-02-28', calidad: 'CONTRATA', horas: 30 },
+        { inicio: '2026-03-02', termino: '2027-02-28', calidad: 'CONTRATA', horas: 30 },
       ],
       liquidacionesYm: rangoLiq('2021-03', '2026-03'),
       cargo: 'DOCENTE',
@@ -192,22 +199,23 @@ describe('Ley 21.803 transitorio', () => {
     assert.ok(r.motivos.some((m) => /continuidad|Hueco|marzo|2 años/i.test(m)))
   })
 
-  it('periodo abierto del consolidado no tapa hueco de marzo (Cartes)', () => {
+  it('periodo abierto que podría cubrir hueco de marzo → REVISAR (no descartar ni presumir)', () => {
     const data = {
       nombre: 'Cartes abierto',
       periodos: [
-        { inicio: '2022-05-02', termino: null, calidad: 'CONTRATA', horas: null, fuente: 'consolidado_antiguo' },
-        { inicio: '2023-03-01', termino: '2024-02-29', calidad: 'CONTRATA', horas: 34 },
-        { inicio: '2024-03-05', termino: '2025-02-28', calidad: 'CONTRATA', horas: 37 },
-        { inicio: '2024-03-05', termino: '2027-02-28', calidad: 'CONTRATA DOCENTE', horas: null },
-        { inicio: '2025-03-01', termino: '2026-02-28', calidad: 'CONTRATA', horas: 37 },
+        { inicio: '2022-05-02', termino: null, calidad: 'CONTRATA', horas: null, fuente: 'consolidado_antiguo', n_decreto: '957' },
+        { inicio: '2023-03-01', termino: '2024-02-29', calidad: 'CONTRATA', horas: 34, n_decreto: '100' },
+        { inicio: '2024-03-05', termino: '2025-02-28', calidad: 'CONTRATA', horas: 37, n_decreto: '200' },
+        { inicio: '2025-03-01', termino: '2026-02-28', calidad: 'CONTRATA', horas: 37, n_decreto: '300' },
+        { inicio: '2026-03-02', termino: '2027-02-28', calidad: 'CONTRATA', horas: 37, n_decreto: '400' },
       ],
       liquidacionesYm: rangoLiq('2022-05', '2026-03'),
       cargo: 'DOCENTE',
     }
     const r = evaluar21803(data, 'transitorio', '2025-07-31')
-    assert.equal(r.estado, 'NO CUMPLE')
+    assert.equal(r.estado, 'REVISAR')
     assert.equal(r.metricas.cubreUltimos24Meses, false)
+    assert.ok(r.motivos.some((m) => /abierto|confirmar/i.test(m)))
   })
 
   it('recontratación 2025 desde el 10 de marzo → NO CUMPLE (Amigo / hábil=03)', () => {
@@ -221,7 +229,11 @@ describe('Ley 21.803 transitorio', () => {
         { inicio: '2025-03-10', termino: '2026-02-28', calidad: 'CONTRATA', horas: 43 },
         { inicio: '2026-03-02', termino: '2027-02-28', calidad: 'CONTRATA', horas: 31 },
       ],
-      liquidacionesYm: rangoLiq('2021-03', '2026-03'),
+      // Liq alineada a actos (marzo 2025 tiene acto desde el 10)
+      liquidacionesYm: [
+        ...rangoLiq('2021-03', '2025-02'),
+        ...rangoLiq('2025-03', '2026-03'),
+      ],
       cargo: 'DOCENTE',
     }
     const r = evaluar21803(data, 'transitorio', '2025-07-31')
@@ -229,22 +241,30 @@ describe('Ley 21.803 transitorio', () => {
     assert.equal(r.metricas.cubreUltimos24Meses, false)
   })
 
-  it('inicio 03-03-2023 (hábil era 01) en vía continua → NO CUMPLE', () => {
+  it('inicio 03-03-2023 pierde vía continua pero puede CUMPLE por discontinua (OF196034)', () => {
     const data = {
       nombre: 'Almeyda tipo',
       periodos: [
-        { inicio: '2021-03-01', termino: '2022-12-31', calidad: 'CONTRATA', horas: 44 },
-        { inicio: '2023-03-03', termino: '2026-02-28', calidad: 'CONTRATA', horas: 44 },
-        { inicio: '2026-03-02', termino: '2027-02-28', calidad: 'CONTRATA', horas: 44 },
+        { inicio: '2021-03-01', termino: '2022-12-31', calidad: 'CONTRATA', horas: 44, n_decreto: '10' },
+        { inicio: '2023-03-03', termino: '2026-02-28', calidad: 'CONTRATA', horas: 44, n_decreto: '20' },
+        { inicio: '2026-03-02', termino: '2027-02-28', calidad: 'CONTRATA', horas: 44, n_decreto: '30' },
       ],
       liquidacionesYm: rangoLiq('2021-03', '2026-03'),
       cargo: 'DOCENTE',
     }
     const r = evaluar21803(data, 'transitorio', '2025-07-31')
-    assert.equal(r.estado, 'NO CUMPLE')
-    assert.ok(
-      r.motivos.some((m) => /continuidad|Hueco|48|Inicio de cadena/i.test(m))
-    )
+    assert.equal(r.metricas.cubreUltimos24Meses, true)
+    assert.equal(r.metricas.viaContinuaOk, false)
+    assert.equal(r.estado, 'CUMPLE')
+    assert.equal(r.via, 'discontinua')
+    assert.ok(r.metricas.mesesCompletosVentana >= 48)
+  })
+
+  it('meses completos fecha a fecha: 14-04-2022 → 28-02-2023 = 10m + 15d', () => {
+    const { mesesCompletosYDias } = require('./timeline')
+    const r = mesesCompletosYDias('2022-04-14', '2023-02-28')
+    assert.equal(r.meses, 10)
+    assert.equal(r.dias, 15)
   })
 
   it('horas al corte = suma de actos concurrentes (distintos establecimientos)', () => {
