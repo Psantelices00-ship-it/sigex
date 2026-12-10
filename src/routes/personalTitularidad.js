@@ -555,4 +555,119 @@ router.get('/titularidad/evaluacion/detalle', auth, async (req, res) => {
   }
 })
 
+/**
+ * GET /titularidad/v2/lote — evaluación SIMPLE de los 187 (o ?todos=1 del universo cargado)
+ * POST /titularidad/v2/decision — { rut, decision: TITULAR|NO_TITULAR, nota? }
+ */
+const fs = require('fs')
+const XLSX = require('xlsx')
+const { evaluarSimple: evaluarSimpleV2 } = require('../lib/titularidad-v2/evaluarSimple')
+const {
+  cargarLotePorRuts,
+  guardarDecision,
+} = require('../lib/titularidad-v2/cargarDecretos')
+
+function loadNominados187() {
+  // Producción: nómina embebida (no depende de Downloads local)
+  try {
+    const bundled = require('../lib/titularidad-v2/nominados187.json')
+    if (Array.isArray(bundled?.nominados) && bundled.nominados.length) {
+      return bundled.nominados
+    }
+  } catch (_) {
+    /* fall through */
+  }
+  const excel =
+    process.env.TITULARIDAD_EXCEL ||
+    '/Users/pablosantelices/Downloads/TITULARIDAD REVISION LEY CGR FINAL.xlsx'
+  if (!fs.existsSync(excel)) return []
+  const wb = XLSX.readFile(excel, { cellDates: true })
+  const sheet = wb.Sheets['Vigentes marzo 2026']
+  if (!sheet) return []
+  const raw = XLSX.utils.sheet_to_json(sheet, { defval: null, raw: false })
+  return raw
+    .slice(1)
+    .map((r) => {
+      const nombre = String(r['Funcionarios de 07-2025 con contrato vigente en marzo de 2026'] || '').trim()
+      const rutRaw = String(r.__EMPTY || '').trim()
+      const parts = normalizeRutParts(rutRaw)
+      return {
+        nombre,
+        rut: parts ? formatearRut(parts.rut_normalizado) : rutRaw,
+        rut_normalizado: parts?.rut_normalizado || null,
+        establecimiento: r.__EMPTY_4 || null,
+        jornada: r.__EMPTY_6 != null ? Number(String(r.__EMPTY_6).replace(/\D/g, '')) || null : null,
+        tipo_contrato: r.__EMPTY_10 || null,
+      }
+    })
+    .filter((r) => r.nombre && r.rut_normalizado)
+}
+
+router.get('/titularidad/v2/lote', auth, async (req, res) => {
+  try {
+    if (!requireAccesoPersonal(req, res)) return
+    const nominados = loadNominados187()
+    const lote = await cargarLotePorRuts(nominados.map((n) => n.rut_normalizado))
+    const filas = []
+    const counts = { TITULAR: 0, NO_TITULAR: 0, REVISAR: 0 }
+    for (const n of nominados) {
+      const data = lote.get(n.rut_normalizado) || {
+        periodos: [],
+        periodosAbiertos: [],
+        liquidacionesYm: [],
+        licenciasCount: 0,
+      }
+      const ev = evaluarSimpleV2({
+        nombre: n.nombre,
+        rut: n.rut,
+        establecimiento: n.establecimiento || data.establecimiento,
+        tipoContrato: n.tipo_contrato || data.tipoContrato,
+        horasPlanilla: n.jornada,
+        periodos: data.periodos || [],
+        periodosAbiertos: data.periodosAbiertos || [],
+        liquidacionesYm: data.liquidacionesYm || [],
+        licenciasCount: data.licenciasCount || 0,
+        decisionManual: data.decisionManual,
+        decisionNota: data.decisionNota,
+      })
+      counts[ev.resultado] = (counts[ev.resultado] || 0) + 1
+      filas.push({
+        ...ev,
+        resultado_final: ev.decision_manual || ev.resultado,
+      })
+    }
+    res.json({
+      version: 'titularidad-v2-simple-2026-12-10',
+      nominados: nominados.length,
+      counts,
+      filas,
+    })
+  } catch (err) {
+    console.error('[titularidad/v2/lote]', err)
+    res.status(500).json({ error: err.message || 'Error lote v2' })
+  }
+})
+
+router.post('/titularidad/v2/decision', auth, async (req, res) => {
+  try {
+    if (!requireAccesoPersonal(req, res)) return
+    const rutN = resolveRut(req.body?.rut)
+    if (!rutN) return res.status(400).json({ error: 'Indicá un RUT válido' })
+    const decision = String(req.body?.decision || '').toUpperCase()
+    if (decision !== 'TITULAR' && decision !== 'NO_TITULAR') {
+      return res.status(400).json({ error: 'decision debe ser TITULAR o NO_TITULAR' })
+    }
+    const saved = await guardarDecision(
+      rutN,
+      decision,
+      req.body?.nota || null,
+      req.user?.email || req.user?.nombre || req.user?.id || null
+    )
+    res.json({ ok: true, ...saved })
+  } catch (err) {
+    console.error('[titularidad/v2/decision]', err)
+    res.status(500).json({ error: err.message || 'Error al guardar decisión' })
+  }
+})
+
 module.exports = router
