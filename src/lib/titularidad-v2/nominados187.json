@@ -1,0 +1,1877 @@
+{
+  "generado": "2026-12-10T14:24:44.956Z",
+  "fuente": "/Users/pablosantelices/Downloads/TITULARIDAD REVISION LEY CGR FINAL.xlsx",
+  "total": 187,
+  "nominados": [
+    {
+      "nombre": "ABGUILLERM ALMONTE LORNA ESTRELLA",
+      "rut": "17.367.903-3",
+      "rut_normalizado": "173679033",
+      "establecimiento": "LICEO B-22 COMERCIAL",
+      "jornada": 3,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2021-04-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ÁBRIGO PARRA JAVIER ANGEL",
+      "rut": "19.123.357-3",
+      "rut_normalizado": "191233573",
+      "establecimiento": "F-509 SANTA CLARA",
+      "jornada": 26,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-07",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ABURTO CABRERA CECILIA JEANNETTE",
+      "rut": "9.757.615-7",
+      "rut_normalizado": "97576157",
+      "establecimiento": "LICEO B-26 POLIVALENTE",
+      "jornada": 44,
+      "tipo_contrato": "REEMPLAZANTE DOC.",
+      "fecha_ingreso": "2025-05-06",
+      "fecha_termino": "2025-10-01"
+    },
+    {
+      "nombre": "ABURTO CRISTI IVAN ALEXIS EDUARDO",
+      "rut": "11.902.902-3",
+      "rut_normalizado": "119029023",
+      "establecimiento": "E-1217 C.E.I.A. LAS AMERICAS",
+      "jornada": 21,
+      "tipo_contrato": "REEMPLAZANTE DOC.",
+      "fecha_ingreso": "2025-03-07",
+      "fecha_termino": "2025-12-31"
+    },
+    {
+      "nombre": "ACUÑA CASTRO CAROLINA MARGARITA",
+      "rut": "16.769.390-3",
+      "rut_normalizado": "167693903",
+      "establecimiento": "F-500 HUERTOS FAMILIARES",
+      "jornada": 40,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2024-03-21",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ALARCON BORQUEZ MARIA LUISA",
+      "rut": "16.599.747-6",
+      "rut_normalizado": "165997476",
+      "establecimiento": "F-511 ALONKURA",
+      "jornada": 39,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2019-03-21",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ALARCON CONTRERAS MARIA CONSTANZA",
+      "rut": "18.504.848-9",
+      "rut_normalizado": "185048489",
+      "establecimiento": "COLEGIO CENTINELA SUR",
+      "jornada": 37,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ALARCÓN REYES LEONARDO ALEXIS",
+      "rut": "17.559.216-4",
+      "rut_normalizado": "175592164",
+      "establecimiento": "LICEO B-22 COMERCIAL",
+      "jornada": 17,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2021-04-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ALARCÓN SALGADO WILLIAM ALEJANDRO",
+      "rut": "15.518.709-3",
+      "rut_normalizado": "155187093",
+      "establecimiento": "LICEO A-21 ALMTE.PEDRO ESPINA RITCHI",
+      "jornada": 18,
+      "tipo_contrato": "REEMPLAZANTE DOC.",
+      "fecha_ingreso": "2025-03-10",
+      "fecha_termino": "2025-12-31"
+    },
+    {
+      "nombre": "ALMEYDA OPAZO SANDRA CAROLINA",
+      "rut": "19.107.233-2",
+      "rut_normalizado": "191072332",
+      "establecimiento": "LICEO C-25 TECNICO",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-03",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ALMONACID LAGOS SOFIA ELIZABETH",
+      "rut": "18.807.642-4",
+      "rut_normalizado": "188076424",
+      "establecimiento": "D-460 ARTURO PRAT CHACON",
+      "jornada": 30,
+      "tipo_contrato": "CONTRATA DOC (SEP)",
+      "fecha_ingreso": "2024-04-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ALTAMIRANO RAINQUEO FRANCISCA ANDREA",
+      "rut": "18.811.765-1",
+      "rut_normalizado": "188117651",
+      "establecimiento": "F-490 CERRO CORNOU",
+      "jornada": 42,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2025-03-10",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ALVARADO JELDRES JAIME ANTONIO",
+      "rut": "15.173.666-1",
+      "rut_normalizado": "151736661",
+      "establecimiento": "LICEO A-21 ALMTE.PEDRO ESPINA RITCHI",
+      "jornada": 30,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2017-04-25",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ALVIAL ARANEDA JONATHAN HERNÁN",
+      "rut": "18.683.908-0",
+      "rut_normalizado": "186839080",
+      "establecimiento": "E-1217 C.E.I.A. LAS AMERICAS",
+      "jornada": 36,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "AMBIADO LAGOS HECTOR EDUARDO",
+      "rut": "10.484.125-2",
+      "rut_normalizado": "104841252",
+      "establecimiento": "D-475 DIEGO PORTALES",
+      "jornada": 36,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2021-03-15",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "AMIGO PERQUILAF MARIA FERNANDA",
+      "rut": "18.390.028-5",
+      "rut_normalizado": "183900285",
+      "establecimiento": "F-487 SIMONS",
+      "jornada": 43,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2025-03-10",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ANDRADE ULLOA ALONSO ADRIAN",
+      "rut": "19.373.547-9",
+      "rut_normalizado": "193735479",
+      "establecimiento": "LICEO C-25 TECNICO",
+      "jornada": 41,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-04-10",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ARANEDA MELLADO CARLOS EDUARDO",
+      "rut": "9.801.902-2",
+      "rut_normalizado": "98019022",
+      "establecimiento": "LICEO A-21 ALMTE.PEDRO ESPINA RITCHI",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2019-04-10",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ARANEDA SEPULVEDA CARLA VALENTINA",
+      "rut": "18.592.871-3",
+      "rut_normalizado": "185928713",
+      "establecimiento": "LICEO A-21 ALMTE.PEDRO ESPINA RITCHI",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-03",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ARAYA LARA MARISOL ANGELINA",
+      "rut": "14.271.988-6",
+      "rut_normalizado": "142719886",
+      "establecimiento": "COLEGIO NUEVA LOS LOBOS",
+      "jornada": 34,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ARROYO SOTO CYNTHIA TAMARA",
+      "rut": "14.354.038-3",
+      "rut_normalizado": "143540383",
+      "establecimiento": "E-1217 C.E.I.A. LAS AMERICAS",
+      "jornada": 41,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "AVALOS NEIRA DAVID JOSE",
+      "rut": "16.490.263-3",
+      "rut_normalizado": "164902633",
+      "establecimiento": "E-497 CORNETA CABRALES",
+      "jornada": 30,
+      "tipo_contrato": "CONTRATA DOC (SEP)",
+      "fecha_ingreso": "2017-04-03",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "BAEZA GONZALEZ FABIAN EDUARDO",
+      "rut": "15.177.221-8",
+      "rut_normalizado": "151772218",
+      "establecimiento": "COLEGIO SAN VICENTE",
+      "jornada": 22,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-03-05",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "BAHAMONDES HIDALGO CLAUDIA ANDREA",
+      "rut": "13.953.963-K",
+      "rut_normalizado": "13953963K",
+      "establecimiento": "F-510 SAN FRANCISCO",
+      "jornada": 13,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2021-03-10",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "BARRA GALDAMES BÁRBARA LORETO",
+      "rut": "16.599.328-4",
+      "rut_normalizado": "165993284",
+      "establecimiento": "D-506 HUACHIPATO",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-03-05",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "BASTÍAS NAVARRO KARINA IVÓN",
+      "rut": "15.180.668-6",
+      "rut_normalizado": "151806686",
+      "establecimiento": "E-1217 C.E.I.A. LAS AMERICAS",
+      "jornada": 40,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2021-03-24",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "BECERRA GIAMPAOLI PAOLA ALEJANDRA",
+      "rut": "14.355.712-K",
+      "rut_normalizado": "14355712K",
+      "establecimiento": "LICEO A-21 ALMTE.PEDRO ESPINA RITCHI",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOC (SEP)",
+      "fecha_ingreso": "2023-03-06",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "BLASQUEZ LOPEZ ANDREA PAZ",
+      "rut": "18.145.515-2",
+      "rut_normalizado": "181455152",
+      "establecimiento": "F-511 ALONKURA",
+      "jornada": 42,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-03-05",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "BRAVO TORRES PAOLA VALESKA",
+      "rut": "12.972.873-6",
+      "rut_normalizado": "129728736",
+      "establecimiento": "LICEO B-22 COMERCIAL",
+      "jornada": 36,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2020-04-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "BRAVO VILLAROEL MARIEL ANDREA",
+      "rut": "10.999.943-1",
+      "rut_normalizado": "109999431",
+      "establecimiento": "E-1217 C.E.I.A. LAS AMERICAS",
+      "jornada": 27,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "BUGUEÑO HERNANDEZ LEONARDO DAVID",
+      "rut": "15.919.375-6",
+      "rut_normalizado": "159193756",
+      "establecimiento": "F-495 CALETA TUMBES",
+      "jornada": 41,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2018-03-05",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "BURGOS PINCHEIRA FERNANDO ANDRÉS",
+      "rut": "15.519.432-4",
+      "rut_normalizado": "155194324",
+      "establecimiento": "LICEO B-22 COMERCIAL",
+      "jornada": 41,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-03-05",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CABALLERO TORO GLORIA SOLANGE",
+      "rut": "16.154.858-8",
+      "rut_normalizado": "161548588",
+      "establecimiento": "LICEO B-26 POLIVALENTE",
+      "jornada": 12,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-03-20",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CABRERA RIOS ANDREA PAZ",
+      "rut": "18.413.080-7",
+      "rut_normalizado": "184130807",
+      "establecimiento": "E-492 LIBERTAD",
+      "jornada": 31,
+      "tipo_contrato": "CONTRATA DOC (SEP)",
+      "fecha_ingreso": "2024-03-22",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CÁCERES FIGUEROA CAMILA MARIETT",
+      "rut": "18.592.874-8",
+      "rut_normalizado": "185928748",
+      "establecimiento": "LICEO A-23 INDUSTRIAL",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2021-03-10",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CÁCERES JEREZ ROSA IRMA",
+      "rut": "15.729.513-6",
+      "rut_normalizado": "157295136",
+      "establecimiento": "F-1224 LOS LOBOS",
+      "jornada": 34,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2022-05-09",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CALISTO SILVA BARBARA BELEN",
+      "rut": "18.903.255-2",
+      "rut_normalizado": "189032552",
+      "establecimiento": "D-461 LICEO SANTA LEONOR",
+      "jornada": 34,
+      "tipo_contrato": "REEMPLAZANTE DOC.",
+      "fecha_ingreso": "2025-07-15",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CAMPOS CAMPOS KARINA EDITH",
+      "rut": "17.349.004-6",
+      "rut_normalizado": "173490046",
+      "establecimiento": "LICEO B-26 POLIVALENTE",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2025-03-10",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CÁRCAMO MOENA ADRIANA MARGARITA HERMINIA",
+      "rut": "17.955.875-0",
+      "rut_normalizado": "179558750",
+      "establecimiento": "D-460 ARTURO PRAT CHACON",
+      "jornada": 33,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-03-04",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CARES UNDA CLAUDIA MAKARENA",
+      "rut": "19.110.703-9",
+      "rut_normalizado": "191107039",
+      "establecimiento": "F-493 BUENA VISTA",
+      "jornada": 7,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-04-04",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CARRASCO LARA ALEJANDRA FILOMENA",
+      "rut": "16.139.420-3",
+      "rut_normalizado": "161394203",
+      "establecimiento": "E-1217 C.E.I.A. LAS AMERICAS",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2022-03-07",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CARTES DIAZ BELEN SOLEDAD",
+      "rut": "18.684.126-3",
+      "rut_normalizado": "186841263",
+      "establecimiento": "COLEGIO NUEVA LOS LOBOS",
+      "jornada": 40,
+      "tipo_contrato": "CONTRATA DOC (SEP)",
+      "fecha_ingreso": "2025-03-03",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CARTES ESPINOZA CAROLINA ESTEFANY",
+      "rut": "18.069.590-7",
+      "rut_normalizado": "180695907",
+      "establecimiento": "F-509 SANTA CLARA",
+      "jornada": 37,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-03-05",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CASTILLO HUERTA RENATA DANIELA",
+      "rut": "19.662.559-3",
+      "rut_normalizado": "196625593",
+      "establecimiento": "F-495 CALETA TUMBES",
+      "jornada": 40,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2019-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CASTRO CARDENAS CIRCE DEL CARMEN",
+      "rut": "9.754.911-7",
+      "rut_normalizado": "97549117",
+      "establecimiento": "LICEO B-26 POLIVALENTE",
+      "jornada": 43,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CASTRO MORALES BETANIA MAGDALENA",
+      "rut": "17.896.421-6",
+      "rut_normalizado": "178964216",
+      "establecimiento": "F-495 CALETA TUMBES",
+      "jornada": 38,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2022-10-18",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CASTRO SUIL JUAN GABRIEL",
+      "rut": "18.069.191-K",
+      "rut_normalizado": "18069191K",
+      "establecimiento": "F-493 BUENA VISTA",
+      "jornada": 36,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2019-03-07",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CASTRO YAÑEZ LORETO JENNIFER",
+      "rut": "17.460.901-2",
+      "rut_normalizado": "174609012",
+      "establecimiento": "LICEO A-23 INDUSTRIAL",
+      "jornada": 42,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-04-12",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CEA MALDONADO CATALINA CECILIA",
+      "rut": "17.223.618-9",
+      "rut_normalizado": "172236189",
+      "establecimiento": "LICEO A-21 ALMTE.PEDRO ESPINA RITCHI",
+      "jornada": 42,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2024-04-08",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CEA MORALES LUIS ALBERTO",
+      "rut": "16.599.865-0",
+      "rut_normalizado": "165998650",
+      "establecimiento": "LICEO B-26 POLIVALENTE",
+      "jornada": 6,
+      "tipo_contrato": "CONTRATA DOC (SEP)",
+      "fecha_ingreso": "2025-04-01",
+      "fecha_termino": "2025-11-30"
+    },
+    {
+      "nombre": "CHAVEZ OYARZO CARLA IGNACIA",
+      "rut": "19.790.327-9",
+      "rut_normalizado": "197903279",
+      "establecimiento": "LICEO A-21 ALMTE.PEDRO ESPINA RITCHI",
+      "jornada": 42,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-09",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CID ULLOA VICTORIA ELENA",
+      "rut": "19.335.434-3",
+      "rut_normalizado": "193354343",
+      "establecimiento": "F-510 SAN FRANCISCO",
+      "jornada": 44,
+      "tipo_contrato": "REEMPLAZANTE DOC.",
+      "fecha_ingreso": "2025-03-05",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CIFUENTES ARANEDA PAMELA CAROLAIN",
+      "rut": "15.671.883-1",
+      "rut_normalizado": "156718831",
+      "establecimiento": "F-490 CERRO CORNOU",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2020-05-18",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CIFUENTES MATAMALA VIOLETA",
+      "rut": "18.727.084-7",
+      "rut_normalizado": "187270847",
+      "establecimiento": "D-484 VILLA INDEPENDENCIA",
+      "jornada": 39,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CIFUENTES MAURELIA MARIA ANGELICA",
+      "rut": "16.766.563-2",
+      "rut_normalizado": "167665632",
+      "establecimiento": "D-461 LICEO SANTA LEONOR",
+      "jornada": 35,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2022-03-08",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "COLINA COLINA MARIA ISABEL",
+      "rut": "26.487.426-2",
+      "rut_normalizado": "264874262",
+      "establecimiento": "E-485 CRUZ DEL SUR",
+      "jornada": 37,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-03-18",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CONCHA CONCHA IGNACIO JAVIER",
+      "rut": "17.540.436-8",
+      "rut_normalizado": "175404368",
+      "establecimiento": "F-510 SAN FRANCISCO",
+      "jornada": 34,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2024-03-05",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CONTRERAS AEDO CRISTIAN ANDRES",
+      "rut": "17.542.332-K",
+      "rut_normalizado": "17542332K",
+      "establecimiento": "LICEO B-22 COMERCIAL",
+      "jornada": 23,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "CRUCES GRANDON CARLOS ALONSO",
+      "rut": "17.046.844-9",
+      "rut_normalizado": "170468449",
+      "establecimiento": "F-510 SAN FRANCISCO",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-02-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "DELGADO SÁEZ ANGELA ESTEFANÍA",
+      "rut": "18.069.913-9",
+      "rut_normalizado": "180699139",
+      "establecimiento": "D-508 LOS CONDORES",
+      "jornada": 32,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-03-05",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "DIAZ BARRA CARLOS ALEJANDRO",
+      "rut": "9.598.948-9",
+      "rut_normalizado": "95989489",
+      "establecimiento": "E-1217 C.E.I.A. LAS AMERICAS",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2022-03-03",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "DIAZ TORRES ROSA NATALIA",
+      "rut": "18.388.400-K",
+      "rut_normalizado": "18388400K",
+      "establecimiento": "F-495 CALETA TUMBES",
+      "jornada": 27,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-03",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "DURAN LUENGO JOSE PATRICIO",
+      "rut": "15.952.157-5",
+      "rut_normalizado": "159521575",
+      "establecimiento": "LICEO A-23 INDUSTRIAL",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-03-03",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ELGUETA CABEZAS VIVIANA   ANDREA",
+      "rut": "16.774.110-K",
+      "rut_normalizado": "16774110K",
+      "establecimiento": "LICEO C-25 TECNICO",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ELGUETA OSBEN ALMA VIRGINIA",
+      "rut": "17.540.389-2",
+      "rut_normalizado": "175403892",
+      "establecimiento": "LICEO B-22 COMERCIAL",
+      "jornada": 38,
+      "tipo_contrato": "CONTRATA DOC (SEP)",
+      "fecha_ingreso": "2020-03-05",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ESPINOZA ARAYA NICOL ALEJANDRA",
+      "rut": "18.067.377-6",
+      "rut_normalizado": "180673776",
+      "establecimiento": "E-497 CORNETA CABRALES",
+      "jornada": 42,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ESPINOZA SAN MARTÍN CAMILA MONTSERRAT",
+      "rut": "18.069.854-K",
+      "rut_normalizado": "18069854K",
+      "establecimiento": "E-1217 C.E.I.A. LAS AMERICAS",
+      "jornada": 43,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2021-06-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ESPINOZA VILLEGAS AMAPOLA ALONDRA",
+      "rut": "20.153.829-7",
+      "rut_normalizado": "201538297",
+      "establecimiento": "F-495 CALETA TUMBES",
+      "jornada": 35,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2025-03-17",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "FERNANDEZ ANDRADE SHARON NIKOL",
+      "rut": "19.107.526-9",
+      "rut_normalizado": "191075269",
+      "establecimiento": "F-500 HUERTOS FAMILIARES",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-06-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "FERNÁNDEZ MARTÍNEZ MARIO MOISÉS",
+      "rut": "15.808.015-K",
+      "rut_normalizado": "15808015K",
+      "establecimiento": "LICEO C-25 TECNICO",
+      "jornada": 39,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2019-04-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "FIGUEROA ARACENA MARIA TERESA",
+      "rut": "8.274.114-3",
+      "rut_normalizado": "82741143",
+      "establecimiento": "LICEO B-26 POLIVALENTE",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "FIGUEROA CASTILLO YERKA YESENIA",
+      "rut": "14.068.920-3",
+      "rut_normalizado": "140689203",
+      "establecimiento": "COLEGIO NUEVA LOS LOBOS",
+      "jornada": 31,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2019-03-07",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "FIGUEROA DONOSO ABIGAIL POLET",
+      "rut": "18.962.232-5",
+      "rut_normalizado": "189622325",
+      "establecimiento": "F-495 CALETA TUMBES",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2022-10-03",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "FIGUEROA TASSO INGRID   JEANNETT",
+      "rut": "15.591.942-6",
+      "rut_normalizado": "155919426",
+      "establecimiento": "D-484 VILLA INDEPENDENCIA",
+      "jornada": 41,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-03",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "FLORES ROMERO SIRIA CHARLOTE",
+      "rut": "18.389.843-4",
+      "rut_normalizado": "183898434",
+      "establecimiento": "E-486 LICEO ANITA SERRANO",
+      "jornada": 43,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2020-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "FRITIS VERGARA PRYSCILLA YASMIN",
+      "rut": "14.104.895-3",
+      "rut_normalizado": "141048953",
+      "establecimiento": "E-486 LICEO ANITA SERRANO",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2016-03-09",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "FUENTEALBA JORQUERA ESTEFANI BERNARDA",
+      "rut": "15.927.720-8",
+      "rut_normalizado": "159277208",
+      "establecimiento": "E-485 CRUZ DEL SUR",
+      "jornada": 18,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-07",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "FUENTEALBA MELGAREJO JAVIERA CATALINA",
+      "rut": "19.088.915-7",
+      "rut_normalizado": "190889157",
+      "establecimiento": "E-497 CORNETA CABRALES",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "FUENTES PEDREROS CAMILA BELEN",
+      "rut": "18.816.409-9",
+      "rut_normalizado": "188164099",
+      "establecimiento": "LICEO B-22 COMERCIAL",
+      "jornada": 30,
+      "tipo_contrato": "CONTRATA DOC (SEP)",
+      "fecha_ingreso": "2021-06-15",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "GARRIDO GARRIDO KARINA ANDREA",
+      "rut": "15.491.167-7",
+      "rut_normalizado": "154911677",
+      "establecimiento": "D-506 HUACHIPATO",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2019-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "GOZALVO MATUS JAVIERA IGNACIA",
+      "rut": "18.411.579-4",
+      "rut_normalizado": "184115794",
+      "establecimiento": "F-509 SANTA CLARA",
+      "jornada": 18,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-07",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "GUERRERO SILVA PATRICIO ISAAC",
+      "rut": "16.498.639-K",
+      "rut_normalizado": "16498639K",
+      "establecimiento": "D-482 MEXICO",
+      "jornada": 38,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2018-03-26",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "GUINEZ SALAZAR NORMA MIREYA",
+      "rut": "10.062.847-3",
+      "rut_normalizado": "100628473",
+      "establecimiento": "COLEGIO CENTINELA SUR",
+      "jornada": 33,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2012-03-05",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "GUTIERREZ VASQUEZ CLAUDIA PAULINA",
+      "rut": "15.810.383-4",
+      "rut_normalizado": "158103834",
+      "establecimiento": "D-508 LOS CONDORES",
+      "jornada": 34,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "HEMMELMANN AGUILERA KATRIN ILSE",
+      "rut": "18.412.966-3",
+      "rut_normalizado": "184129663",
+      "establecimiento": "F-510 SAN FRANCISCO",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2020-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "HERNÁNDEZ MELLADO FELIPE ALBERTO",
+      "rut": "16.009.008-1",
+      "rut_normalizado": "160090081",
+      "establecimiento": "LICEO C-25 TECNICO",
+      "jornada": 43,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2017-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "HUALME BUSTOS YESCENIA YAMILETT",
+      "rut": "16.598.415-3",
+      "rut_normalizado": "165984153",
+      "establecimiento": "E-497 CORNETA CABRALES",
+      "jornada": 36,
+      "tipo_contrato": "REEMPLAZANTE DOC.",
+      "fecha_ingreso": "2025-03-17",
+      "fecha_termino": "2025-12-31"
+    },
+    {
+      "nombre": "INOSTROZA ELGUETA ELISA IVONNE",
+      "rut": "16.329.114-2",
+      "rut_normalizado": "163291142",
+      "establecimiento": "F-1224 LOS LOBOS",
+      "jornada": 32,
+      "tipo_contrato": "REEMPLAZANTE DOC.",
+      "fecha_ingreso": "2025-03-05",
+      "fecha_termino": "2025-12-23"
+    },
+    {
+      "nombre": "JAHSEN RAMOS JEAN PAUL",
+      "rut": "16.766.938-7",
+      "rut_normalizado": "167669387",
+      "establecimiento": "E-485 CRUZ DEL SUR",
+      "jornada": 25,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2017-03-06",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "JARA CARRASCO ALEJANDRA PAOLA",
+      "rut": "11.960.931-3",
+      "rut_normalizado": "119609313",
+      "establecimiento": "LICEO B-22 COMERCIAL",
+      "jornada": 31,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2019-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "JARA VILLEGAS DARLING KIMBERLY",
+      "rut": "19.120.245-7",
+      "rut_normalizado": "191202457",
+      "establecimiento": "F-493 BUENA VISTA",
+      "jornada": 34,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "LIBANO SALAZAR CAMILA ALEXANDRA",
+      "rut": "19.331.946-7",
+      "rut_normalizado": "193319467",
+      "establecimiento": "ESC.PARV.SN. FCO.",
+      "jornada": 35,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-05-12",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "LIRA CAAMAÑO CATALINA ROSSEDY IHOANN",
+      "rut": "16.601.198-1",
+      "rut_normalizado": "166011981",
+      "establecimiento": "F-510 SAN FRANCISCO",
+      "jornada": 37,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-03",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "LOBOS FLORES DANIELLA ERIN",
+      "rut": "16.490.642-6",
+      "rut_normalizado": "164906426",
+      "establecimiento": "LICEO A-21 ALMTE.PEDRO ESPINA RITCHI",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2019-03-26",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "LÓPEZ HERNÁNDEZ BEATRIZ ALEJANDRA",
+      "rut": "18.068.321-6",
+      "rut_normalizado": "180683216",
+      "establecimiento": "LICEO B-26 POLIVALENTE",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-23",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "LOPEZ LOPEZ JAIME PATRICIO",
+      "rut": "13.177.754-K",
+      "rut_normalizado": "13177754K",
+      "establecimiento": "LICEO A-23 INDUSTRIAL",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2021-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MACAYA GUTIÉRREZ DENISSE ALEJANDRA",
+      "rut": "19.425.861-5",
+      "rut_normalizado": "194258615",
+      "establecimiento": "E-497 CORNETA CABRALES",
+      "jornada": 43,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-21",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MACAYA SILVA EVA NATALIA",
+      "rut": "17.320.259-8",
+      "rut_normalizado": "173202598",
+      "establecimiento": "F-1224 LOS LOBOS",
+      "jornada": 28,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-03-05",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MADRID RUIZ EVELYN PAOLA",
+      "rut": "18.405.129-K",
+      "rut_normalizado": "18405129K",
+      "establecimiento": "F-495 CALETA TUMBES",
+      "jornada": 41,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-16",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MARABOLÍ TOLEDO FERNANDA SABINA",
+      "rut": "10.537.904-8",
+      "rut_normalizado": "105379048",
+      "establecimiento": "LICEO A-21 ALMTE.PEDRO ESPINA RITCHI",
+      "jornada": 33,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-20",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MARDONES ABARCA OMAR ANTONIO",
+      "rut": "15.179.423-8",
+      "rut_normalizado": "151794238",
+      "establecimiento": "LICEO A-23 INDUSTRIAL",
+      "jornada": 28,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2021-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MARDONES AGUAYO PEDRO GABRIEL",
+      "rut": "13.133.850-3",
+      "rut_normalizado": "131338503",
+      "establecimiento": "LICEO B-22 COMERCIAL",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2017-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MARDONES SAAVEDRA VALENTINA MONSERRAT",
+      "rut": "19.812.106-1",
+      "rut_normalizado": "198121061",
+      "establecimiento": "D-506 HUACHIPATO",
+      "jornada": 40,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-08",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MARDONES SOTO LORETO   ELIZABET",
+      "rut": "15.519.660-2",
+      "rut_normalizado": "155196602",
+      "establecimiento": "F-487 SIMONS",
+      "jornada": 32,
+      "tipo_contrato": "REEMPLAZANTE DOC.",
+      "fecha_ingreso": "2025-03-12",
+      "fecha_termino": "2025-12-30"
+    },
+    {
+      "nombre": "MARTINEZ AGUAYO ALEJANDRA EUGENIA",
+      "rut": "17.044.171-0",
+      "rut_normalizado": "170441710",
+      "establecimiento": "F-500 HUERTOS FAMILIARES",
+      "jornada": 30,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2020-04-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MARTINEZ GOMEZ NATALIA LORENA",
+      "rut": "13.137.854-8",
+      "rut_normalizado": "131378548",
+      "establecimiento": "E-1217 C.E.I.A. LAS AMERICAS",
+      "jornada": 40,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-03-11",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MATHIEU RODRIGUEZ MICHELLE LIZBETH",
+      "rut": "16.895.954-0",
+      "rut_normalizado": "168959540",
+      "establecimiento": "ESC.PARV.SN. FCO.",
+      "jornada": 30,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-03-04",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MEDEL NINO GUSTAVO DANIEL",
+      "rut": "6.483.314-6",
+      "rut_normalizado": "64833146",
+      "establecimiento": "E-1217 C.E.I.A. LAS AMERICAS",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "1983-04-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MELÉNDEZ DÍAZ PAOLA ALEJANDRA",
+      "rut": "16.844.269-6",
+      "rut_normalizado": "168442696",
+      "establecimiento": "E-485 CRUZ DEL SUR",
+      "jornada": 15,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-03-25",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MELLADO SANCHEZ BARBARA RACHEL",
+      "rut": "19.835.472-4",
+      "rut_normalizado": "198354724",
+      "establecimiento": "E-486 LICEO ANITA SERRANO",
+      "jornada": 22,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2022-04-26",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MORANDE QUEVEDO ROBERTO HERNAN",
+      "rut": "14.279.817-4",
+      "rut_normalizado": "142798174",
+      "establecimiento": "E-1217 C.E.I.A. LAS AMERICAS",
+      "jornada": 7,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MORENO JARA KATHERINE MARGARET",
+      "rut": "17.004.822-9",
+      "rut_normalizado": "170048229",
+      "establecimiento": "LICEO A-21 ALMTE.PEDRO ESPINA RITCHI",
+      "jornada": 39,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-04-29",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MUNOZ OYARZO TAMARA   ANDREA",
+      "rut": "16.036.828-4",
+      "rut_normalizado": "160368284",
+      "establecimiento": "F-511 ALONKURA",
+      "jornada": 42,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-10",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MUÑOZ ARRIAGADA FRANCISCO JAVIER",
+      "rut": "16.600.448-9",
+      "rut_normalizado": "166004489",
+      "establecimiento": "D-461 LICEO SANTA LEONOR",
+      "jornada": 32,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2017-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MUÑOZ HENRIQUEZ PIA FERNANDA",
+      "rut": "18.619.219-2",
+      "rut_normalizado": "186192192",
+      "establecimiento": "F-490 CERRO CORNOU",
+      "jornada": 13,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-03-04",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MUÑOZ REYES FABIOLA ANGELA",
+      "rut": "20.275.323-K",
+      "rut_normalizado": "20275323K",
+      "establecimiento": "LICEO A-21 ALMTE.PEDRO ESPINA RITCHI",
+      "jornada": 42,
+      "tipo_contrato": "REEMPLAZANTE DOC.",
+      "fecha_ingreso": "2025-07-14",
+      "fecha_termino": "2025-12-31"
+    },
+    {
+      "nombre": "MUÑOZ SEPULVEDA LUISA ANDREA",
+      "rut": "16.761.876-6",
+      "rut_normalizado": "167618766",
+      "establecimiento": "LICEO B-26 POLIVALENTE",
+      "jornada": 39,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-23",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "MUÑOZ VERA PATRICIA NICOL",
+      "rut": "17.541.336-7",
+      "rut_normalizado": "175413367",
+      "establecimiento": "COLEGIO NUEVA LOS LOBOS",
+      "jornada": 33,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2019-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "NOVA ARRIAZA VALENTINA MADELEINE",
+      "rut": "17.041.913-8",
+      "rut_normalizado": "170419138",
+      "establecimiento": "COLEGIO NUEVA LOS LOBOS",
+      "jornada": 34,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-04-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "OLAVE GONZALEZ RODRIGO WLADIMIR",
+      "rut": "18.814.964-2",
+      "rut_normalizado": "188149642",
+      "establecimiento": "E-1217 C.E.I.A. LAS AMERICAS",
+      "jornada": 27,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-04-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "OLIVARES AYUNTA LEANDRO IVAN",
+      "rut": "22.604.737-9",
+      "rut_normalizado": "226047379",
+      "establecimiento": "F-490 CERRO CORNOU",
+      "jornada": 17,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-04-08",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "OPORTUS RABANAL DAVID ALEJANDRO",
+      "rut": "17.572.348-K",
+      "rut_normalizado": "17572348K",
+      "establecimiento": "LICEO A-23 INDUSTRIAL",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOC (SEP)",
+      "fecha_ingreso": "2023-04-04",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ORTIZ NUÑEZ MAYRA DAHIANE",
+      "rut": "17.044.697-6",
+      "rut_normalizado": "170446976",
+      "establecimiento": "COLEGIO NUEVA LOS LOBOS",
+      "jornada": 20,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-03-10",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ORTIZ PALMA SANDRA RUTH",
+      "rut": "8.172.753-8",
+      "rut_normalizado": "81727538",
+      "establecimiento": "E-497 CORNETA CABRALES",
+      "jornada": 20,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-27",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "OSORIO GALLEGOS CONSUELO PATRICIA",
+      "rut": "18.420.483-5",
+      "rut_normalizado": "184204835",
+      "establecimiento": "LICEO C-25 TECNICO",
+      "jornada": 41,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-06-20",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "OYARZUN SAN MARTIN MARTIN ALEJANDRO",
+      "rut": "7.017.294-1",
+      "rut_normalizado": "70172941",
+      "establecimiento": "LICEO B-26 POLIVALENTE",
+      "jornada": 39,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2017-03-16",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "PALMA MATAMALA MANUEL ORLANDO",
+      "rut": "18.504.889-6",
+      "rut_normalizado": "185048896",
+      "establecimiento": "COLEGIO NUEVA LOS LOBOS",
+      "jornada": 37,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2020-04-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "PAREDES ACEITUNO CARLA VALENTINA",
+      "rut": "17.844.415-8",
+      "rut_normalizado": "178444158",
+      "establecimiento": "COLEGIO CENTINELA SUR",
+      "jornada": 42,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-16",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "PARRA GUZMAN FERNANDA CONSTANZA",
+      "rut": "17.614.538-2",
+      "rut_normalizado": "176145382",
+      "establecimiento": "LICEO B-26 POLIVALENTE",
+      "jornada": 38,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2019-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "PARRA SAEZ SANDY ALEJANDRA",
+      "rut": "13.954.959-7",
+      "rut_normalizado": "139549597",
+      "establecimiento": "E-1217 C.E.I.A. LAS AMERICAS",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "PASTÉN PINO JORGE ENRIQUE",
+      "rut": "16.897.707-7",
+      "rut_normalizado": "168977077",
+      "establecimiento": "LICEO A-23 INDUSTRIAL",
+      "jornada": 36,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-05-14",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "PEÑA CABALLERO MARÍA DE LOS ANGELES",
+      "rut": "14.061.646-K",
+      "rut_normalizado": "14061646K",
+      "establecimiento": "D-484 VILLA INDEPENDENCIA",
+      "jornada": 13,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-03-04",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "PÉREZ ARIAS ROCÍO ARACELY",
+      "rut": "19.110.010-7",
+      "rut_normalizado": "191100107",
+      "establecimiento": "LICEO A-21 ALMTE.PEDRO ESPINA RITCHI",
+      "jornada": 31,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-03-11",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "PINEDA TARAC HECTOR HUGO",
+      "rut": "10.270.044-9",
+      "rut_normalizado": "102700449",
+      "establecimiento": "LICEO A-23 INDUSTRIAL",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2018-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "PLACENCIA LAGOS PABLO",
+      "rut": "16.763.633-0",
+      "rut_normalizado": "167636330",
+      "establecimiento": "D-508 LOS CONDORES",
+      "jornada": 4,
+      "tipo_contrato": "CONTRATA DOC (SEP)",
+      "fecha_ingreso": "2025-04-01",
+      "fecha_termino": "2025-11-30"
+    },
+    {
+      "nombre": "PLACENCIA RIVAS GLEINA ANGELICA",
+      "rut": "18.404.713-6",
+      "rut_normalizado": "184047136",
+      "establecimiento": "F-511 ALONKURA",
+      "jornada": 42,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-03-10",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "POBLETE GRANDÓN PATRICIA ANDREA",
+      "rut": "15.877.712-6",
+      "rut_normalizado": "158777126",
+      "establecimiento": "LICEO A-21 ALMTE.PEDRO ESPINA RITCHI",
+      "jornada": 42,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2019-03-18",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "PROBOSTE CARRASCO MARIA MAGDALENA",
+      "rut": "17.451.265-5",
+      "rut_normalizado": "174512655",
+      "establecimiento": "D-482 MEXICO",
+      "jornada": 8,
+      "tipo_contrato": "CONTRATA DOC (SEP)",
+      "fecha_ingreso": "2023-03-06",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "QUEZADA FUENTEALBA DANIELA LINETTE",
+      "rut": "18.108.143-0",
+      "rut_normalizado": "181081430",
+      "establecimiento": "LICEO C-25 TECNICO",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "RAMÍREZ DÍAZ ALEXIS BENEDICTO",
+      "rut": "16.898.623-8",
+      "rut_normalizado": "168986238",
+      "establecimiento": "LICEO B-22 COMERCIAL",
+      "jornada": 32,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2021-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "RIQUELME LEIVA CAROLINA OLGA",
+      "rut": "10.802.394-5",
+      "rut_normalizado": "108023945",
+      "establecimiento": "COLEGIO SAN VICENTE",
+      "jornada": 40,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "RIQUELME VARGAS CAROLINA ANDREA",
+      "rut": "13.861.462-K",
+      "rut_normalizado": "13861462K",
+      "establecimiento": "E-485 CRUZ DEL SUR",
+      "jornada": 25,
+      "tipo_contrato": "CONTRATA DOC (SEP)",
+      "fecha_ingreso": "2023-05-02",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ROJAS STUARDO ROLANDO IGNACIO",
+      "rut": "20.438.131-3",
+      "rut_normalizado": "204381313",
+      "establecimiento": "LICEO B-26 POLIVALENTE",
+      "jornada": 43,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-03-11",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ROMERO REYES SHAROON AEELYN",
+      "rut": "19.532.637-1",
+      "rut_normalizado": "195326371",
+      "establecimiento": "LICEO A-21 ALMTE.PEDRO ESPINA RITCHI",
+      "jornada": null,
+      "tipo_contrato": "REEMPLAZANTE DOC.",
+      "fecha_ingreso": "2025-10-02",
+      "fecha_termino": "2025-10-28"
+    },
+    {
+      "nombre": "RONDANELLI CARO GIOVANNA DEL CARMEN",
+      "rut": "17.344.077-4",
+      "rut_normalizado": "173440774",
+      "establecimiento": "E-486 LICEO ANITA SERRANO",
+      "jornada": 41,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2020-03-10",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ROSAS BERTIN SEBASTIAN ANDRES",
+      "rut": "16.814.781-3",
+      "rut_normalizado": "168147813",
+      "establecimiento": "LICEO B-22 COMERCIAL",
+      "jornada": 20,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2021-04-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "RUBIO FLORES RYAN KEVIN",
+      "rut": "16.361.694-7",
+      "rut_normalizado": "163616947",
+      "establecimiento": "LICEO B-26 POLIVALENTE",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2020-04-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SAAVEDRA SAAVEDRA ROXANA  AURORA",
+      "rut": "14.056.407-9",
+      "rut_normalizado": "140564079",
+      "establecimiento": "D-482 MEXICO",
+      "jornada": 36,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-04-07",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SÁEZ FERNÁNDEZ JAXIA VALENTINA",
+      "rut": "18.808.397-8",
+      "rut_normalizado": "188083978",
+      "establecimiento": "LICEO B-22 COMERCIAL",
+      "jornada": 38,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-20",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SALINAS DURAN LUIS OSVALDO",
+      "rut": "10.202.341-2",
+      "rut_normalizado": "102023412",
+      "establecimiento": "E-1217 C.E.I.A. LAS AMERICAS",
+      "jornada": 27,
+      "tipo_contrato": "REEMPLAZANTE DOC.",
+      "fecha_ingreso": "2025-07-07",
+      "fecha_termino": "2025-12-31"
+    },
+    {
+      "nombre": "SAN MARTÍN VIDAL CARLA INÉS",
+      "rut": "19.332.348-0",
+      "rut_normalizado": "193323480",
+      "establecimiento": "F-495 CALETA TUMBES",
+      "jornada": 39,
+      "tipo_contrato": "REEMPLAZANTE DOC.",
+      "fecha_ingreso": "2025-03-03",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SANCHEZ DOMINGUEZ CRISTIAN LEONEL",
+      "rut": "20.195.664-1",
+      "rut_normalizado": "201956641",
+      "establecimiento": "LICEO B-26 POLIVALENTE",
+      "jornada": 6,
+      "tipo_contrato": "CONTRATA DOC (SEP)",
+      "fecha_ingreso": "2025-04-01",
+      "fecha_termino": "2025-11-30"
+    },
+    {
+      "nombre": "SÁNCHEZ VALLEJO CAMILA VIRGINIA CONSTANZA",
+      "rut": "19.122.617-8",
+      "rut_normalizado": "191226178",
+      "establecimiento": "E-492 LIBERTAD",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-03-18",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SANHUEZA MORALES MARIBEL ESTER",
+      "rut": "10.341.438-5",
+      "rut_normalizado": "103414385",
+      "establecimiento": "D-461 LICEO SANTA LEONOR",
+      "jornada": 34,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2018-03-14",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SANHUEZA MUÑOZ PAULINA FRANCISCA",
+      "rut": "18.593.086-6",
+      "rut_normalizado": "185930866",
+      "establecimiento": "COLEGIO NUEVA LOS LOBOS",
+      "jornada": 25,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2019-05-02",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SANHUEZA VERA MAGDALENA SOFIA",
+      "rut": "20.033.998-3",
+      "rut_normalizado": "200339983",
+      "establecimiento": "D-461 LICEO SANTA LEONOR",
+      "jornada": 34,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-03-05",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SARAVIA SANCHEZ ELENA ANDREA",
+      "rut": "13.625.567-3",
+      "rut_normalizado": "136255673",
+      "establecimiento": "E-486 LICEO ANITA SERRANO",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SCHMOLZ MEZA MILCA ESTER",
+      "rut": "15.809.069-4",
+      "rut_normalizado": "158090694",
+      "establecimiento": "COLEGIO SAN VICENTE",
+      "jornada": 37,
+      "tipo_contrato": "CONTRATA DOC (SEP)",
+      "fecha_ingreso": "2023-04-03",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SEBASTIAN BALMACEDA CECILIA VERONICA",
+      "rut": "12.918.000-5",
+      "rut_normalizado": "129180005",
+      "establecimiento": "F-1224 LOS LOBOS",
+      "jornada": 31,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2020-04-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SEPÚLVEDA RAMÍREZ CAROLINA STEFANY",
+      "rut": "18.067.685-6",
+      "rut_normalizado": "180676856",
+      "establecimiento": "F-1224 LOS LOBOS",
+      "jornada": 35,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SILVA NAVARRETE RICARDO ALEJANDRO",
+      "rut": "8.780.494-1",
+      "rut_normalizado": "87804941",
+      "establecimiento": "LICEO A-23 INDUSTRIAL",
+      "jornada": 30,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-14",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SOLIS DE OVANDO ORDENES LORETO DEL PILAR",
+      "rut": "9.847.739-K",
+      "rut_normalizado": "9847739K",
+      "establecimiento": "E-497 CORNETA CABRALES",
+      "jornada": 40,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2020-03-05",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SOTO AGURTO CECILIA JOSEFINA",
+      "rut": "19.532.303-8",
+      "rut_normalizado": "195323038",
+      "establecimiento": "E-1217 C.E.I.A. LAS AMERICAS",
+      "jornada": 40,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-20",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SOTO ANDANA MARCELA ALEJANDRA",
+      "rut": "12.071.459-7",
+      "rut_normalizado": "120714597",
+      "establecimiento": "D-484 VILLA INDEPENDENCIA",
+      "jornada": null,
+      "tipo_contrato": "REEMPLAZANTE DOC.",
+      "fecha_ingreso": "2025-08-06",
+      "fecha_termino": "2025-10-01"
+    },
+    {
+      "nombre": "SOTO DIAZ DAMIAN ANTÜ",
+      "rut": "20.374.875-2",
+      "rut_normalizado": "203748752",
+      "establecimiento": "E-486 LICEO ANITA SERRANO",
+      "jornada": 18,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SOTO ESCARE VERONICA ESTEFANIA",
+      "rut": "17.887.360-1",
+      "rut_normalizado": "178873601",
+      "establecimiento": "D-461 LICEO SANTA LEONOR",
+      "jornada": 35,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SOTO QUEZADA RICARDO ATILIO",
+      "rut": "18.105.719-K",
+      "rut_normalizado": "18105719K",
+      "establecimiento": "LICEO A-23 INDUSTRIAL",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2019-03-21",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SOTO SEGURA LESSLLY  LISSETH",
+      "rut": "18.144.199-2",
+      "rut_normalizado": "181441992",
+      "establecimiento": "LICEO C-25 TECNICO",
+      "jornada": 33,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2020-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SOTO YÉVENES DANIELA MONSERRAT",
+      "rut": "19.835.852-5",
+      "rut_normalizado": "198358525",
+      "establecimiento": "LICEO A-21 ALMTE.PEDRO ESPINA RITCHI",
+      "jornada": 30,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2022-05-23",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "SUIL PEREZ CINTHIA BELEN",
+      "rut": "16.895.396-8",
+      "rut_normalizado": "168953968",
+      "establecimiento": "F-1224 LOS LOBOS",
+      "jornada": 31,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2020-03-05",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "TORRES CISTERNA CAROLINA ALEJANDRA",
+      "rut": "17.345.277-2",
+      "rut_normalizado": "173452772",
+      "establecimiento": "COLEGIO NUEVA LOS LOBOS",
+      "jornada": 25,
+      "tipo_contrato": "CONTRATA DOC (SEP)",
+      "fecha_ingreso": "2025-03-17",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ULLOA MARTINEZ DANIELA FERNANDA",
+      "rut": "17.540.738-3",
+      "rut_normalizado": "175407383",
+      "establecimiento": "COLEGIO CENTINELA SUR",
+      "jornada": 39,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-03",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "VALLADARES MUÑOZ EMILLY ANDREA",
+      "rut": "14.060.610-3",
+      "rut_normalizado": "140606103",
+      "establecimiento": "LICEO C-25 TECNICO",
+      "jornada": 44,
+      "tipo_contrato": "REEMPLAZANTE DOC.",
+      "fecha_ingreso": "2025-03-10",
+      "fecha_termino": "2025-12-17"
+    },
+    {
+      "nombre": "VASQUEZ MORALES PAUL NELSON",
+      "rut": "14.059.298-6",
+      "rut_normalizado": "140592986",
+      "establecimiento": "LICEO C-25 TECNICO",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-03-06",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "VASQUEZ VALENZUELA ELIZABETH ALEJANDRA",
+      "rut": "15.173.724-2",
+      "rut_normalizado": "151737242",
+      "establecimiento": "F-1224 LOS LOBOS",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2023-03-13",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "VEGA SÁNCHEZ LILY ANDREA",
+      "rut": "16.897.680-1",
+      "rut_normalizado": "168976801",
+      "establecimiento": "LICEO A-21 ALMTE.PEDRO ESPINA RITCHI",
+      "jornada": 30,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2017-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "VENEGAS VILLAGRA SOLANGE  ANDREA",
+      "rut": "15.519.012-4",
+      "rut_normalizado": "155190124",
+      "establecimiento": "COLEGIO NUEVA LOS LOBOS",
+      "jornada": 24,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2019-03-07",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "VERA MONTOYA CAROLAINE JUDITHZA",
+      "rut": "18.322.271-6",
+      "rut_normalizado": "183222716",
+      "establecimiento": "E-486 LICEO ANITA SERRANO",
+      "jornada": 35,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2023-01-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "VERGARA CALVO BETSY  ALEJANDRA",
+      "rut": "14.614.352-0",
+      "rut_normalizado": "146143520",
+      "establecimiento": "D-482 MEXICO",
+      "jornada": 36,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2025-03-19",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "VERGARA PIZARRO JULIANA  ANDREA",
+      "rut": "20.437.987-4",
+      "rut_normalizado": "204379874",
+      "establecimiento": "E-486 LICEO ANITA SERRANO",
+      "jornada": 43,
+      "tipo_contrato": "REEMPLAZANTE DOC.",
+      "fecha_ingreso": "2025-06-02",
+      "fecha_termino": "2025-12-17"
+    },
+    {
+      "nombre": "VIDAL SANTIBÁÑEZ MATÍAS EDUARDO",
+      "rut": "16.897.432-9",
+      "rut_normalizado": "168974329",
+      "establecimiento": "E-486 LICEO ANITA SERRANO",
+      "jornada": 20,
+      "tipo_contrato": "CONTRATA DOC (SEP)",
+      "fecha_ingreso": "2022-03-07",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "VILLEGAS SAAVEDRA FERNANDO ANDRÉS ALBERTO",
+      "rut": "15.590.823-8",
+      "rut_normalizado": "155908238",
+      "establecimiento": "LICEO C-25 TECNICO",
+      "jornada": 36,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2022-03-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "VIVAR HERRERA TAMARA JAVIERA",
+      "rut": "18.505.272-9",
+      "rut_normalizado": "185052729",
+      "establecimiento": "D-484 VILLA INDEPENDENCIA",
+      "jornada": 33,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-07-23",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "YAÑEZ HENRIQUEZ YASNA BELEN",
+      "rut": "17.221.482-7",
+      "rut_normalizado": "172214827",
+      "establecimiento": "F-487 SIMONS",
+      "jornada": 38,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-03-06",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "YAÑEZ VELOSO PATRICIO ALEJANDRO",
+      "rut": "16.327.735-2",
+      "rut_normalizado": "163277352",
+      "establecimiento": "E-486 LICEO ANITA SERRANO",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2025-03-03",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ZAVALA ALTAMIRANO TATIANA BELEN",
+      "rut": "18.345.723-3",
+      "rut_normalizado": "183457233",
+      "establecimiento": "COLEGIO NUEVA LOS LOBOS",
+      "jornada": 34,
+      "tipo_contrato": "CONTRATA DOCENTE",
+      "fecha_ingreso": "2024-01-01",
+      "fecha_termino": "2026-02-28"
+    },
+    {
+      "nombre": "ZÚÑIGA PINEDA KATHERINE MACARENA",
+      "rut": "16.677.870-0",
+      "rut_normalizado": "166778700",
+      "establecimiento": "LICEO C-25 TECNICO",
+      "jornada": 44,
+      "tipo_contrato": "CONTRATA DOC (PIE)",
+      "fecha_ingreso": "2025-03-10",
+      "fecha_termino": "2026-02-28"
+    }
+  ]
+}
