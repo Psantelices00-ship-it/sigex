@@ -36,12 +36,17 @@ function permitir(req, res, { admin = false, robot = false }) {
 const hhmm = (v) => (/^\d{2}:\d{2}$/.test(String(v || '')) ? String(v) : null);
 const fechaOk = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : null);
 
+/** Licencias de un día: cada folio una sola vez, con su último evento de ese día. */
 async function leerEventosDia(fecha) {
   const { rows } = await db.query(
     `SELECT id, creado_en, folio, operador, rut, nombre, tipo, fecha_inicio, fecha_fin, dias, resultado, motivo, detalle
-       FROM robot_lme_eventos
-      WHERE (creado_en AT TIME ZONE $2)::date = $1::date
-      ORDER BY creado_en`,
+       FROM (
+         SELECT DISTINCT ON (folio) *
+           FROM robot_lme_eventos
+          WHERE (creado_en AT TIME ZONE $2)::date = $1::date
+          ORDER BY folio, creado_en DESC, id DESC
+       ) ultimos
+      ORDER BY creado_en, id`,
     [fecha, TZ]
   );
   return rows;
@@ -55,9 +60,19 @@ router.get('/lme/robot/estado', auth, async (req, res) => {
                        intervalo_min, correo_reporte, actualizado_por, actualizado_en
                   FROM robot_lme_control WHERE id = 1`),
       db.query('SELECT visto_en, estado, mensaje, equipo, version FROM robot_lme_latido WHERE id = 1'),
+      // Cada folio cuenta una vez, con su último estado: TRAMITADA solo si fue hoy; el resto, si sigue pendiente (30 días).
       db.query(
-        `SELECT resultado, COUNT(*)::int AS n FROM robot_lme_eventos
-          WHERE (creado_en AT TIME ZONE $1)::date = (NOW() AT TIME ZONE $1)::date GROUP BY resultado`,
+        `WITH ultimos AS (
+           SELECT DISTINCT ON (folio) folio, resultado, creado_en
+             FROM robot_lme_eventos
+            WHERE creado_en > NOW() - INTERVAL '30 days'
+            ORDER BY folio, creado_en DESC, id DESC
+         )
+         SELECT resultado, COUNT(*)::int AS n
+           FROM ultimos
+          WHERE resultado <> 'TRAMITADA'
+             OR (creado_en AT TIME ZONE $1)::date = (NOW() AT TIME ZONE $1)::date
+          GROUP BY resultado`,
         [TZ]
       ),
     ]);
