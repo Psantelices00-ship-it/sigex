@@ -40,7 +40,7 @@ function mesesAnteriores(fechaInicio, n = 3) {
 }
 
 /**
- * Licencias maternales (tipo 3, 4 y 7): además se informan los 3 meses anteriores al 7° mes previo
+ * Licencias maternales (tipo 3 y 4; la 7, patología del embarazo, NO las lleva): además se informan los 3 meses anteriores al 7° mes previo
  * al inicio (instructivo FONASA: inicio octubre → diciembre, enero y febrero).
  */
 function mesesMaternidad(fechaInicio) {
