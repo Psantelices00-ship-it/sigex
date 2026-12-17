@@ -139,13 +139,22 @@ router.get('/lme/datos', auth, async (req, res) => {
       [rut, keyInicio]
     );
 
-    // ¿Qué meses de maestro están cargados (para distinguir "no cargado" de "funcionario no aparece")?
+    // ¿Qué meses de maestro están cargados, y con detalle? Sirve para distinguir tres casos:
+    //   "maestro no cargado" · "maestro cargado sin detalle" · "persona no encontrada en el maestro".
+    // Un período tiene detalle si al menos una de sus filas trae monto imponible o haberes (migración 028).
     const per = await db.query(
-      `SELECT mes, anio FROM personal_maestro_remuneraciones_periodos
-       WHERE (anio * 100 + mes) = ANY($1::int[])`,
+      `SELECT p.mes, p.anio,
+              COUNT(mr.id) FILTER (
+                WHERE (to_jsonb(mr) ->> 'monto_imponible') IS NOT NULL OR (to_jsonb(mr) ->> 'haberes') IS NOT NULL
+              )::int AS filas_con_detalle
+         FROM personal_maestro_remuneraciones_periodos p
+         LEFT JOIN personal_maestro_remuneraciones mr ON mr.periodo_id = p.id
+        WHERE (p.anio * 100 + p.mes) = ANY($1::int[])
+        GROUP BY p.id, p.mes, p.anio`,
       [todosKeys]
     );
     const cargados = new Set(per.rows.map((r) => r.anio * 100 + r.mes));
+    const conDetalle = new Map(per.rows.map((r) => [r.anio * 100 + r.mes, r.filas_con_detalle > 0]));
 
     // Liquidaciones PDF de los 3 meses
     const lq = await db.query(
@@ -193,6 +202,8 @@ router.get('/lme/datos', auth, async (req, res) => {
         anio,
         etiqueta: etiquetaPeriodo(mes, anio),
         maestro_cargado: cargados.has(key),
+        // true/false si el mes está cargado; null si no está cargado
+        periodo_con_detalle: cargados.has(key) ? conDetalle.get(key) === true : null,
         maestro: filaMaestro(porKey.get(key) ? { ...porKey.get(key), mes, anio } : null),
         liquidacion: liq
           ? {

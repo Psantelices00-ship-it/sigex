@@ -65,24 +65,41 @@ async function columnasExtendidasDisponibles() {
 }
 
 /**
- * @param {object} opts
- * @param {object[]} opts.rows parsed rows from parseMaestroRemuneracionesExcel
- * @param {number} opts.mes
- * @param {number} opts.anio
- * @param {string} opts.nombreArchivo
- * @param {string} opts.usuarioLogin
+ * Importa (o reimporta) el maestro de un mes. TODO el reemplazo del período (borrar filas anteriores e insertar
+ * las nuevas) ocurre en una sola transacción: si algo falla, el mes queda como estaba y nunca vacío ni duplicado.
+ * Reimportar el mismo mes reemplaza sus filas (no suma).
+ * Con opts.simular = true ejecuta todo (incluidos los INSERT, para detectar errores) y al final hace ROLLBACK.
  */
 async function importarMaestro(opts) {
+  if (!opts.rows?.length) throw new Error('Sin filas para importar');
+  const client = await db.connect();
+  try {
+    await client.query('BEGIN');
+    const result = await importarEnTransaccion(client, opts);
+    if (opts.simular) {
+      await client.query('ROLLBACK');
+      return { ...result, simulado: true };
+    }
+    await client.query('COMMIT');
+    return result;
+  } catch (e) {
+    await client.query('ROLLBACK').catch(() => {});
+    throw e;
+  } finally {
+    client.release();
+  }
+}
+
+async function importarEnTransaccion(q, opts) {
   const { rows, mes, anio, nombreArchivo, usuarioLogin } = opts;
-  if (!rows?.length) throw new Error('Sin filas para importar');
 
   const ext = await columnasExtendidasDisponibles();
   const columnas = [...COLS_BASE, ...ext.cols];
 
-  const funcRows = await db.query('SELECT id, rut_normalizado FROM personal_funcionarios');
+  const funcRows = await q.query('SELECT id, rut_normalizado FROM personal_funcionarios');
   const funcByRut = new Map(funcRows.rows.map((r) => [r.rut_normalizado, r.id]));
 
-  const ex = await db.query(
+  const ex = await q.query(
     'SELECT id FROM personal_maestro_remuneraciones_periodos WHERE mes = $1 AND anio = $2',
     [mes, anio]
   );
@@ -90,14 +107,14 @@ async function importarMaestro(opts) {
   let periodoId;
   if (ex.rows.length) {
     periodoId = ex.rows[0].id;
-    await db.query('DELETE FROM personal_maestro_remuneraciones WHERE periodo_id = $1', [periodoId]);
-    await db.query(
+    await q.query('DELETE FROM personal_maestro_remuneraciones WHERE periodo_id = $1', [periodoId]);
+    await q.query(
       `UPDATE personal_maestro_remuneraciones_periodos
        SET nombre_archivo = $1, cargado_por = $2, total_registros = 0 WHERE id = $3`,
       [nombreArchivo, usuarioLogin, periodoId]
     );
   } else {
-    const ins = await db.query(
+    const ins = await q.query(
       `INSERT INTO personal_maestro_remuneraciones_periodos (mes, anio, nombre_archivo, cargado_por)
        VALUES ($1, $2, $3, $4) RETURNING id`,
       [mes, anio, nombreArchivo, usuarioLogin]
@@ -128,7 +145,7 @@ async function importarMaestro(opts) {
       values.push(`(${vals.map(() => `$${p++}`).join(', ')})`);
       params.push(...vals);
     }
-    await db.query(
+    await q.query(
       `INSERT INTO personal_maestro_remuneraciones (${columnas.join(', ')})
        VALUES ${values.join(', ')}`,
       params
@@ -136,7 +153,7 @@ async function importarMaestro(opts) {
     registros += chunk.length;
   }
 
-  await db.query(
+  await q.query(
     'UPDATE personal_maestro_remuneraciones_periodos SET total_registros = $1 WHERE id = $2',
     [registros, periodoId]
   );
@@ -148,5 +165,6 @@ async function importarMaestro(opts) {
     migraciones_aplicadas: ext.migraciones,
   };
 }
+
 
 module.exports = { importarMaestro };

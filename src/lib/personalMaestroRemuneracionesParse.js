@@ -84,15 +84,69 @@ function fechaCelda(v) {
   return iso ? `${iso[1]}-${iso[2]}-${iso[3]}` : null;
 }
 
-/** Haberes del mes distintos de 0: columnas "H001 SUELDOS", "H123 Art 13 ...", etc. */
-function haberesDeFila(row) {
+/**
+ * Código H por glosa. Los maestros de enero a junio 2026 traen las columnas de haberes SIN el prefijo
+ * "H0xx" ("SUELDOS", "BRP ley 20158"…); desde julio vienen como "H001 SUELDOS". Con esta tabla (sacada de
+ * los encabezados de julio y septiembre) se les asigna el mismo código para que el detalle sea comparable.
+ */
+const CODIGO_POR_GLOSA = [
+  ['H001', 'SUELDOS'], ['H002', 'R.B.M.N.'], ['H003', 'ASIG.EXPERIENC'], ['H004', 'ASIG.RESPONS.'],
+  ['H007', 'ASIG. ZONA'], ['H009', 'REM.ADICIONAL'], ['H011', 'MOVILIZACION'], ['H012', 'COLACION'],
+  ['H013', 'ASIG.FAMILIAR'], ['H014', 'MOVILIZACION ESPECIAL'], ['H015', 'ASIG.INVALIDEZ'],
+  ['H016', 'A.RESP.FUNCION(A.E.)'], ['H018', 'BONIF.L/19200'], ['H026', 'SNED DOCEN.'], ['H034', 'RETRO'],
+  ['H038', 'ART.7 L/19464'], ['H040', 'BONO ESCOLAR'], ['H041', 'RETRO.FAMILIAR'],
+  ['H048', 'DEVOL.DESC.L.M.R.'], ['H049', 'SNED.10%'], ['H052', 'REINTEG.DCTO.'], ['H053', 'BRP ley 20158'],
+  ['H054', 'B.R.P.  TIT/MENC.'], ['H056', 'B.R.P. REEMPLAZO'], ['H062', 'SNED.ASIST.EDUC.'],
+  ['H068', 'ASIG.AL.PRIO.L.20.50'], ['H073', 'D.DIFICIL (A.E.)'], ['H074', 'B. ART.59 L.20.883 RRMM'],
+  ['H076', 'Asignación Tramo Docente'], ['H077', 'Asignación Prioritario Do'], ['H078', 'PL.SUPLEMENT.'],
+  ['H079', 'HABERES LEY 20.903'], ['H090', 'ASIG.DE RIESGO (A.E.)'], ['H097', 'BONO SALA CUNA'],
+  ['H099', 'SEG.CESANTIA EMP.'], ['H100', 'AGUINALDO FIESTAS PATRIAS'], ['H104', 'ADECO'],
+  ['H109', 'APORTE SEG.INV.SOB.'], ['H118', 'Dif reaj col mov'], ['H122', 'Asig Prioritarios EACAP'],
+  ['H123', 'Art 13  Ley 21806'], ['H125', 'Visitas domiciliarias'], ['H126', 'Asig Responsa'],
+  ['H130', 'Art 13 Julio'], ['H131', 'Aguinaldo F Patrias'], ['H300', 'MUTUAL'],
+  ['H773', 'Aporte Adicional Empleado'],
+].map(([codigo, glosa]) => [codigo, normTexto(glosa)]);
+
+function codigoDeGlosa(glosa) {
+  const g = normTexto(glosa);
+  const exacto = CODIGO_POR_GLOSA.find(([, n]) => n === g);
+  if (exacto) return exacto[0];
+  // Encabezados truncados ("Asignación Prioritario Do") o completos ("… Docente")
+  const prefijo = CODIGO_POR_GLOSA.find(([, n]) => n.length >= 18 && g.length >= 18 && (g.startsWith(n) || n.startsWith(g)));
+  return prefijo ? prefijo[0] : null;
+}
+
+/**
+ * Columnas de haberes del archivo, en orden: [{ clave, codigo, glosa }].
+ *  - Formato con prefijo (julio en adelante): columnas "H001 SUELDOS".
+ *  - Formato sin prefijo (enero–junio 2026): las columnas entre "Apv_rebaja_Tributaria" y "TOTAL HABERES".
+ *    Las que no están en la tabla de códigos reciben un código propio "X-<GLOSA>" (la ficha LME las
+ *    clasifica por regla general y deja un aviso).
+ */
+function columnasHaberes(keys) {
+  const claves = keys.map(String);
+  const conPrefijo = claves
+    .map((k) => ({ k, m: k.trim().match(/^(H\d{3})\s+(.*)$/) }))
+    .filter((x) => x.m)
+    .map((x) => ({ clave: x.k, codigo: x.m[1], glosa: x.m[2].trim() }));
+  if (conPrefijo.length) return conPrefijo;
+  const ini = claves.findIndex((k) => k.trim() === 'Apv_rebaja_Tributaria');
+  const fin = claves.findIndex((k) => k.trim() === 'TOTAL HABERES');
+  if (ini < 0 || fin <= ini) return [];
+  return claves.slice(ini + 1, fin).map((k) => {
+    const glosa = k.trim();
+    const codigo = codigoDeGlosa(glosa) || `X-${normTexto(glosa).replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '')}`;
+    return { clave: k, codigo, glosa };
+  });
+}
+
+/** Haberes del mes distintos de 0: { H001: { glosa, monto }, ... } (null si el mes no trae ninguno). */
+function haberesDeFila(row, columnas = columnasHaberes(Object.keys(row))) {
   const out = {};
-  for (const [k, v] of Object.entries(row)) {
-    const m = String(k).trim().match(/^(H\d{3})\s+(.*)$/);
-    if (!m) continue;
-    const monto = montoCelda(v);
+  for (const c of columnas) {
+    const monto = montoCelda(row[c.clave]);
     if (monto == null || monto === 0) continue;
-    out[m[1]] = { glosa: m[2].trim(), monto };
+    out[c.codigo] = { glosa: c.glosa, monto };
   }
   return Object.keys(out).length ? out : null;
 }
@@ -161,6 +215,7 @@ function parseMaestroRemuneracionesExcel(buffer) {
   const errores = [];
   const advertencias = [];
   const porRut = new Map();
+  const columnasDeHaberes = columnasHaberes(Object.keys(raw[0] || {}));
 
   raw.forEach((row, idx) => {
     const linea = headerRow + idx + 2;
@@ -259,16 +314,26 @@ function parseMaestroRemuneracionesExcel(buffer) {
         pickCol(row, 'MONTO IMP.DESAHUCIO', 'Monto_Imp_Desahucio', 'monto_imp_desahucio')
       ),
       total_haberes: montoCelda(pickCol(row, 'TOTAL HABERES', 'Total_Haberes', 'total_haberes')),
-      haberes: haberesDeFila(row),
+      haberes: haberesDeFila(row, columnasDeHaberes),
     });
   });
 
   rows.push(...porRut.values());
 
+  // Período que declara el propio archivo (columnas Mes_Remun / Ano_Remun), para detectar archivos duplicados
+  // o cargados en el mes equivocado.
+  const mesesArchivo = new Set(raw.map((r) => Number(pickCol(r, 'Mes_Remun')) || null).filter(Boolean));
+  const aniosArchivo = new Set(raw.map((r) => Number(pickCol(r, 'Ano_Remun')) || null).filter(Boolean));
+  const periodo_archivo =
+    mesesArchivo.size === 1 && aniosArchivo.size === 1
+      ? { mes: [...mesesArchivo][0], anio: [...aniosArchivo][0] }
+      : null;
+
   return {
     rows,
     errores,
     advertencias,
+    periodo_archivo,
     total: raw.length,
     duplicados_omitidos: Math.max(0, raw.length - rows.length - errores.length),
   };
@@ -279,4 +344,6 @@ module.exports = {
   esAfpValida,
   esSaludValida,
   normTexto,
+  columnasHaberes,
+  haberesDeFila,
 };
